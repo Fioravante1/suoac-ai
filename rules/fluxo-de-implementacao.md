@@ -12,15 +12,20 @@ principal orquestra e entrega o PR pronto.
 1. **Preparação.** Leia o card e o plano, mova o card para `Em andamento` e crie a branch
    `tipo/suc-XX-descricao-curta` a partir de `develop`. Decisão em aberto no plano é do usuário:
    pare e pergunte antes de seguir.
-2. **Implementação.** Delegue ao subagente `implementador` (modelo Sonnet). Ele implementa o plano,
-   escreve os testes e deixa a verificação obrigatória do repositório passando — no frontend,
-   também `yarn build` e o E2E. Ele **não** commita.
+2. **Implementação.** Delegue ao subagente `implementador` (modelo Sonnet), passando o plano do
+   card inteiro no pedido: ele não busca o card no Jira. Ele implementa o plano, escreve os testes
+   e deixa a verificação obrigatória do repositório passando — no frontend, também `yarn build` e o
+   E2E. Ele **não** commita.
 3. **Revisão.** Delegue ao subagente `revisor` (modelo Opus, somente leitura, contexto limpo). Ele
-   recebe o card, o plano e o diff, e confere o diff contra as regras do repositório. Devolve
-   achados com arquivo, linha e cenário de falha.
-4. **Correção.** Corrija os achados válidos e justifique os que descartar. Rode a verificação
-   de novo. No máximo **2 ciclos** de revisão e correção; sobrando achado relevante, abra o PR
-   como rascunho (draft) e descreva o problema nos **riscos**.
+   recebe o card, o plano, o resultado da verificação e a lista de arquivos alterados, e confere o
+   diff contra as regras do repositório. Não roda a verificação. Devolve achados com arquivo,
+   linha e cenário de falha.
+4. **Correção.** Corrija os achados válidos e justifique os que descartar. Junte todos os achados
+   e as decisões do usuário numa **única mensagem** ao `implementador`, com os arquivos a tocar:
+   cada retomada depois de uma pausa reescreve o contexto dele. Rode a verificação de novo.
+   O segundo ciclo de revisão só acontece se o primeiro teve achado **grave** (alto ou crítico), e
+   revisa apenas os arquivos que a correção tocou. No máximo **2 ciclos**; sobrando achado
+   relevante, abra o PR como rascunho (draft) e descreva o problema nos **riscos**.
 5. **Entrega.** Commits separados por trecho, conforme `commits.md`; push; PR conforme
    `branches-e-prs.md`; card em `Em análise` com um comentário do que foi entregue.
 6. **Relatório.** Mande ao usuário o link do PR, o que a revisão encontrou e o que foi corrigido.
