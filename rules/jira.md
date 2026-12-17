@@ -79,7 +79,7 @@ precisa bastar sozinho. Todo card tem:
 - **Contexto**: por que o card existe e o que há hoje. Quando algo não existe no sistema, diga isso
   explicitamente — é a informação que mais economiza tempo de quem for executar.
 - **Escopo** e, quando houver risco de confusão, **fora de escopo**.
-- **Contrato** *(obrigatório quando o card toca os dois repositórios ou cria/altera endpoint)*:
+- **Contrato** _(obrigatório quando o card toca os dois repositórios ou cria/altera endpoint)_:
   bloco fixo com rotas, métodos, campos de entrada e saída, códigos de sucesso e erro (incluindo
   `code` e campos extras), constantes repetidas nos dois lados (prazos, limites) e comportamento em
   primeiro acesso e janela de deploy.
