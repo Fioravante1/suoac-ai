@@ -85,13 +85,14 @@ sincronização vai sobrescrever, e a divergência volta pela porta dos fundos.
 | `rules/branches-e-prs.md` | nome de branch, título e corpo de PR, quando commitar | sempre |
 | `rules/jira.md` | rastreamento de card, convenções do projeto `SUC`, como escrever card | sempre |
 | `rules/postura-do-agente.md` | decisões são do usuário, o card vai até o fim, verificação | sempre |
+| `rules/segredos.md` | senha e segredo só do ambiente, sem valor reserva; o que entra no Git é público | sempre |
 | `rules/idioma-do-codigo.md` | identificadores em inglês, português para humanos | arquivos de código |
 | `rules/aninhamento-e-ternarios.md` | early returns, sem ternário aninhado | arquivos de código |
 | `rules/lacos-e-iteracao.md` | métodos de array e string em vez de `while`/`for` com contador | arquivos de código |
 
 As três últimas têm `paths:` (Claude Code) e `trigger: model_decision` + `description:` (Gemini /
 Antigravity) no frontmatter e entram em contexto quando o agente toca um arquivo de código. As
-quatro primeiras têm `trigger: always_on` e valem sempre. Isso funciona porque o subtree deixa os
+cinco primeiras têm `trigger: always_on` e valem sempre. Isso funciona porque o subtree deixa os
 arquivos **dentro** do repositório — regra path-scoped que chega por symlink externo não carrega no
 Claude Code, e `.agents/rules.json` em cada repositório aponta o Antigravity diretamente para
 `.claude/rules` e `.claude/rules/compartilhado`, sem duplicar arquivos. Já o Codex descobre as
